@@ -28,7 +28,22 @@ Whenever the user asks for a style — whether one of the 7 built-in presets OR 
 7. **Icon & Asset Strategy:** Search bundled `./resources/` first (`scripts/find_assets.py`), craft native SVG `vector` icons for crisp modern/tech UIs, or create custom PNG icons/FX (`image-generator` + `scripts/asset_maker.py`).
 8. **Prototype & Interaction Motion:** Multi-tab/multi-screen links using `proto.interaction.add` (`smartAnimate`, `dissolve`, `slideIn`).
 
-Read [references/styles-gallery.md](./references/styles-gallery.md) for the **7 pre-calibrated presets** (`clean-ui`, `simulator-glossy`, `radial-glass-neon`, `dark-neon`, `anime-rpg`, `event-cartoon`, `pixel-bold`) and [references/recipes.md](./references/recipes.md) for copy-ready JSON/SVG recipes. When given new user reference images, inspect their visual DNA and append new presets/recipes there so the skill keeps growing.
+Read [references/styles-gallery.md](./references/styles-gallery.md) for the **7 pre-calibrated presets** (`clean-ui`, `simulator-glossy`, `radial-glass-neon`, `dark-neon`, `anime-rpg`, `event-cartoon`, `pixel-bold`) and [references/recipes.md](./references/recipes.md) for copy-ready JSON/SVG recipes.
+
+### 1B. Reference-First Adaptation Mode (When User Provides Reference Images or Canvas Frames)
+
+Whenever the user uploads 1+ reference images or points to a FigCraft node (`"buat seperti gambar ini"` / `"lihat Frame 4"`), **enter Reference Override Mode** BEFORE building anything:
+
+1. **Override Built-In Presets:** Do NOT blindly default to `clean-ui` or `simulator-glossy` and do **NOT** leak foreign ornaments (e.g., never inject 4-point sparkles, `////` stepped-notches, studs, or neon card borders if the reference doesn't use them!).
+2. **Reverse-Engineer Exact Visual DNA:**
+   - *If a FigCraft frame/node is referenced:* Call `get_node {id, depth}` to read exact `fills` (linear/radial gradient stops + handles), `strokes`, `cornerRadius`, `effects` (`glass`, `dropShadow`, `layerBlur`), `bool.subtract` geometry, font family/weight, and texture hashes.
+   - *If an image/screenshot is uploaded:* Extract all 5 visual layers explicitly:
+     1. **Shapes & Silhouettes:** Real-world shaped props (e.g., tapered brake/gas pedals) vs chamfered frames vs rounded windows vs skewed banners.
+     2. **Materials & Fills:** Brushed aluminum, smoked carbon, matte wood/parchment, frosted glass, flat solid, or multi-stop glossy gradient.
+     3. **Borders, Depth & Accents:** Metallic rims, `#000` comic strokes, 3D lips, hex bolts/rivets, gauge arcs, or open notches.
+     4. **Typography & Tone:** Match the reference's font family/case/weight/italic slant — check & install via `scripts/font_manager.py` if absent.
+     5. **Exclusion List (Crucial!):** Explicitly note what the reference *omits* (e.g., *"no corner sparkles, no halftone, no 3D lip"*) so no unwanted style bleeds in.
+3. **Live Parity Check & Persist Option:** Verify the finished `screenshot` side-by-side against the user's reference until visual fidelity matches, then save the distilled DNA/recipe into [references/styles-gallery.md](./references/styles-gallery.md) and [references/recipes.md](./references/recipes.md) when the user confirms they want to reuse that style.
 
 ---
 
