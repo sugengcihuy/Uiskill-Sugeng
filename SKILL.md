@@ -59,6 +59,28 @@ Unlike web/SaaS `antislop-ui` rules that forbid dark mode, neon glows, and gradi
 6. **Context-Accurate Icons Only:** NEVER put unrelated icons (e.g., shopping trolley or lightning bolt) on UI Bridge, Animation, or utility controls. Match every icon strictly to its action.
 7. **No Repetitive Texture Reuse:** Never spam the same 1–2 textures across every card; diversify FX and icons by item theme.
 8. **Heavy Game Typography + Crisp Contrast:** Use heavy/bold display weights (`Poppins Black/ExtraBold`, `Melon Squishy`, `Montserrat`, `Fredoka`, `Cinzel`, `Orbitron`, `Press Start 2P`, etc.) paired with crisp `#000000` outline + hard shadow — never thin weights on dark/colorful panels.
+9. **NO Generic / Ambiguous Node Names:** NEVER leave default names (`Frame 1`, `Frame 4`, `Rectangle 2`, `Ellipse 1`, `Vector 3`, `Group`, `Text`, `image`) or unclear names (`Buy Top`, `Price Pill`, `Shopping_Cart`). Every node must clearly state its role per Section 2B.
+
+---
+
+## 2B. Clear Semantic Layer Naming Standard
+
+Every node created on the FigCraft canvas MUST have a **human-readable, role-explicit name** (`<Purpose> <Role>`) so anyone inspecting the layers panel—or exporting to Roblox Studio/code—immediately knows what each layer is:
+
+| UI Element | Required Naming Pattern | Clear Examples | Forbidden Examples |
+| :--- | :--- | :--- | :--- |
+| **Root Screen / Modal** | `<Topic> Screen` / `<Topic> Window` | `Shop Window`, `Racing HUD Screen`, `Admin Panel Window` | `Frame 1`, `Main`, `Screen` |
+| **Containers / Cards / Trays** | `<Purpose> Frame` / `<Item> Card Frame` | `Header Frame`, `Items Grid Frame`, `VIP Card Frame`, `Price Pill Frame`, `Button Top Frame` | `Frame 4`, `Card Body`, `Box`, `Buy Top`, `Price Pill` |
+| **Scroll / Grid Areas** | `<Topic> Scroll Frame` / `<Topic> Grid Frame` | `Passes Grid Frame`, `Chat Scroll Frame` | `List`, `Scrolling`, `Grid` |
+| **Interactive Buttons / Tabs** | `<Action> Button` / `<Tab> Tab Button` | `Buy Button`, `Gift Button`, `Close Button`, `Store Tab Button` | `Buy`, `Shopping_Cart`, `Btn1`, `Close Frame` |
+| **Icons & Artwork** | `<Subject> Icon` / `<Subject> Image` | `Shop Icon`, `Robux Icon`, `Cart Icon`, `Crown Icon`, `Player Avatar Image` | `image 1`, `Cart`, `Asset`, `Icon` |
+| **Text & Shadows** | `<Purpose> Label` (`+ Label Shadow`) | `Title Label`, `Price Label`, `Price Label Shadow`, `Buy Button Label` | `Text`, `Label`, `149` |
+| **Bars / Inputs / Toggles** | `<Topic> Bar Frame` / `Input Frame` / `Toggle Button` | `EXP Bar Track Frame`, `EXP Bar Fill Frame`, `Search Input Frame`, `OpenUse Toggle Button` | `Bar`, `Input`, `Check` |
+| **Decorative FX & Vectors** | `<Effect> FX` / `<Shape> Vector` | `Studs Texture FX`, `Diagonal Shine FX`, `Halftone Corner FX`, `Sparkles FX`, `Corner Brackets Vector`, `Tech Slashes Vector` | `shine_1`, `studs`, `Subtract`, `Vector 9` |
+
+**Hierarchy Rules:**
+- **Frame stays a `Frame`, Button stays a `Button`, Icon stays an `Icon`:** Never name a clickable CTA `<Action> Frame` or `<Subject> Icon`, and never name a non-clickable decorative badge `<Something> Button`.
+- **Keep child layers scoped & unique:** Inside a card or button, name parts clearly (e.g., `Buy Button` → `Button Top Frame`, `Diagonal Shine FX`, `Button Label Shadow`, `Button Label`). For repeated grid items, differentiate each card (`Starter Pack Card Frame`, `VIP Pass Card Frame`, or `Item 1 Card Frame` .. `Item 8 Card Frame`).
 
 ---
 
@@ -115,7 +137,7 @@ python scripts/font_manager.py install --font "Orbitron"
    ```
    Wait for every layer, `Subtract` bracket, sparkle, icon, and text to animate sequentially onto the user's live FigCraft canvas.
 3. **Interactive Prototype Links:** Connect tabs and modal triggers using `proto.interaction.add` (`trigger: {type: "onClick"}`, `action: {type: "navigate", dest: ...}`, `transition: {type: "smartAnimate"}`, `durationMs: 250`).
-4. **Visual Audit & Save:** Capture `screenshot` (`scale: 2, maxSize: 1800`), inspect via `read_file` against the Section 2 Anti-Slop Delivery Gate, polish any alignment/clipping flaw, and call `save_file`.
+4. **Visual & Layer-Tree Audit & Save:** Capture `screenshot` (`scale: 2, maxSize: 1800`), inspect via `read_file` against the Section 2 Anti-Slop Delivery Gate, verify via `get_node` that every layer name clearly identifies its role (`Frame`, `Button`, `Icon`, `Label`, `FX`, `Vector`) with zero generic `Frame N`/`Rectangle N` names, polish any flaw, and call `save_file`.
 
 ---
 

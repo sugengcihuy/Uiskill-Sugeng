@@ -6,7 +6,7 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
 ```json
 {
   "type": "rectangle",
-  "name": "studs",
+  "name": "Studs Texture FX",
   "x": -4,
   "y": -4,
   "width": 180,
@@ -35,7 +35,7 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
 [
   {
     "type": "frame",
-    "name": "shine_1",
+    "name": "Shine Streak 1 FX",
     "x": 34,
     "y": -24,
     "width": 18,
@@ -57,7 +57,7 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
   },
   {
     "type": "frame",
-    "name": "shine_2",
+    "name": "Shine Streak 2 FX",
     "x": 62,
     "y": -24,
     "width": 8,
@@ -85,7 +85,7 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
 [
   {
     "type": "text",
-    "name": "Label Shadow",
+    "name": "Buy Button Label Shadow",
     "text": "Buy",
     "x": 0,
     "y": 9,
@@ -99,7 +99,7 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
   },
   {
     "type": "text",
-    "name": "Label",
+    "name": "Buy Button Label",
     "text": "Buy",
     "x": 0,
     "y": 6,
@@ -137,7 +137,7 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
   "children": [
     {
       "type": "frame",
-      "name": "Buy Top",
+      "name": "Button Top Frame",
       "x": 0,
       "y": 0,
       "width": 90,
@@ -176,11 +176,11 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
 }
 ```
 
-## 5. Dark Price Pill with Robux Icon
+## 5. Dark Price Pill Frame with Robux Icon
 ```json
 {
   "type": "frame",
-  "name": "Price Pill",
+  "name": "Price Pill Frame",
   "x": 24,
   "y": 122,
   "width": 105,
@@ -215,7 +215,7 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
     },
     {
       "type": "text",
-      "name": "Price Shadow",
+      "name": "Price Label Shadow",
       "text": "149",
       "x": 42,
       "y": 5,
@@ -223,7 +223,7 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
     },
     {
       "type": "text",
-      "name": "Price Text",
+      "name": "Price Label",
       "text": "149",
       "x": 42,
       "y": 3,
@@ -233,24 +233,24 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
 }
 ```
 
-## 6. `Frame 4` Radial-Glass Neon Button (`Subtract` Corner Bevel + Corner Overlays)
-1. **Outer Frame (`105×105`, `cornerRadius: 5`, `clip: true`):**
+## 6. Radial-Glass Neon Button (`Subtract` Corner Bevel + Corner Overlays)
+1. **Outer Button Frame (`Shop Button`, `105×105`, `cornerRadius: 5`, `clip: true`):**
    - `fills`: `[{"type": "radialGradient", "from": [0.5, 0.5], "to": [0.515, 1.141], "stops": [{"position": 0, "color": "#FF0000"}, {"position": 1, "color": "#350000"}]}]`
    - `strokes`: `[{"type": "linearGradient", "blend": "overlay", "from": [0.5, 0], "to": [0.5, 1], "stops": ["#FF0000", "#630000"]}]`, `strokeAlign: "inside"`, `strokeWeight: 1`
    - `effects`: `[{"type": "dropShadow", "color": "#00000040", "offset": [0, 4], "radius": 4}]`
-2. **Nested `Subtract` Glass Corner Arcs (via `bool.subtract`):**
-   - Create `RingOuter` (`100×100`, `x: 2, y: 2`, `cornerRadius: 5`) and `RingInner` (`98×98`, `x: 3, y: 3`, `cornerRadius: 5`), run `bool.subtract` -> `Ring1px`.
-   - Create `DiagonalCut` (`116×169`, `rotation: -37.33`, positioned across center diagonal of `Ring1px`), select `[Ring1px, DiagonalCut]` and run `bool.subtract` -> `CornerArcs`.
-   - Style `CornerArcs` with `effects: [{"type": "glass", "depth": 20, "frost": 4, "refraction": 0.8, "dispersion": 0.5, "lightAngle": 54, "lightIntensity": 1.0}]` and diagonal `linearGradient` fill (`#F10000` -> `#420000`).
+2. **Nested `Subtract` Glass Corner Arcs (`Corner Arcs Vector` via `bool.subtract`):**
+   - Create `Ring Outer Temp` (`100×100`, `x: 2, y: 2`, `cornerRadius: 5`) and `Ring Inner Temp` (`98×98`, `x: 3, y: 3`, `cornerRadius: 5`), run `bool.subtract` -> `Ring 1px Temp`.
+   - Create `Diagonal Cut Temp` (`116×169`, `rotation: -37.33`, positioned across center diagonal of `Ring 1px Temp`), select `[Ring 1px Temp, Diagonal Cut Temp]` and run `bool.subtract` -> rename result to `Corner Arcs Vector`.
+   - Style `Corner Arcs Vector` with `effects: [{"type": "glass", "depth": 20, "frost": 4, "refraction": 0.8, "dispersion": 0.5, "lightAngle": 54, "lightIntensity": 1.0}]` and diagonal `linearGradient` fill (`#F10000` -> `#420000`).
 3. **Opposite-Corner Overlay FX (`blend: "overlay"`):**
-   - `kek_square_halftone_3` BL (`x: -40, y: 44, 100×100, opacity: 0.54`) + TR (`rotation: -140.82, opacity: 0.36`).
-   - `kek_light_3` centered (`x: 14.5, y: 11, 76×83, layerBlur: 1`).
-   - 2 pairs of `kek_sparkle_1` (`27×27` + `20×19`) at Top-Left and Bottom-Right (`rotation: -146.48`).
-   - Centered oversized icon (`119×120` at `x: -7, y: -4`) on top!
+   - `Halftone Bottom-Left FX` (`kek_square_halftone_3`, `x: -40, y: 44, 100×100, opacity: 0.54`) + `Halftone Top-Right FX` (`rotation: -140.82, opacity: 0.36`).
+   - `Center Glow FX` (`kek_light_3`, `x: 14.5, y: 11, 76×83, layerBlur: 1`).
+   - 2 pairs of `Sparkle TL FX` / `Sparkle BR FX` (`kek_sparkle_1`, `27×27` + `20×19`) at Top-Left and Bottom-Right (`rotation: -146.48`).
+   - Centered oversized icon (`Shop Icon`, `119×120` at `x: -7, y: -4`) on top!
 
-## 7. `Clean UI` Neon-Border Square Button (Image 1 Recipe: `STORE` / `PROFILE` / `SETTINGS` / `QUESTS`)
-- **Outer Wrapper (`clip: false`, `112×118`)** so the bottom uppercase label can sit cleanly across/over the bottom border:
-  - **Inner Card (`112×112`, `cornerRadius: 14`, `clip: true`):**
+## 7. `Clean UI` Neon-Border Square Button (`Store Button` / `Profile Button` / `Settings Button`)
+- **Outer Button Wrapper (`Store Button`, `clip: false`, `112×118`)** so the bottom uppercase label can sit cleanly across/over the bottom border:
+  - **Inner Card Frame (`Store Card Frame`, `112×112`, `cornerRadius: 14`, `clip: true`):**
     - `fills`: Deep dark tinted gradient (e.g. Store Green `#0A3818` → `#031409`, or Profile Cyan `#0A3552` → `#041422`)
     - `strokes`: `[{"type": "solid", "color": "#38E858"}]`, `strokeAlign: "inside"`, `strokeWeight: 3.5`
     - `effects`: Soft neon outer glow `dropShadow` (`color: "#38E85855"`, `radius: 10`, `offset: [0, 0]`)
@@ -262,8 +262,8 @@ Copy-ready patterns for `batch` / `node.create` calls. Replace `STUD_HASH`, `HAL
 
 ## 8. `Clean UI` Stepped-Notch Card (`////` Open Slashes + Seamless Halo / Corner Halftones)
 - **NEVER** put a closed box with slashes on top of a flat border, and **NEVER** place bounded square PNG textures centered inside a card where rectangular edges cut off visibly (`terpotong`).
-- Build the card in 4 stacked layers inside a `clip: false` wrapper:
-  1. `MaskedInterior` (`clip: false`): first child `ClipMask` (`vector`, `isMask: true`) with the stepped-notch SVG path (`M 0 {shelf+r} Q 0 {shelf} {r} {shelf} L {shelf_end} {shelf} L {shelf_end+chamfer} {top_y} L {w-r} {top_y} ... Z`), followed by `BgFill` (radial gradient), `SeamlessIconGlow` (`ellipse` radial gradient fading to `0%` opacity), and opposite-corner `kek_square_halftone_3` tucked past the card edges (`blend: "overlay"`, `opacity: 0.14`).
-  2. `BorderOutline` (`vector`, `fill: "none"`, `stroke` matching card neon hue, `strokeWeight: 2.5`, optional bottom gap around `BottomStar` using `M {cx+gap/2} {h} ... L {cx-gap/2} {h}`).
-  3. `OpenSlashes` (`vector`): 4 crisp slanted parallelograms (`M {x+slant} 0 L {x+slant+w} 0 L {x+w} {bot} L {x} {bot} Z`) sitting cleanly inside the stepped-down open top-left shelf without any enclosing box stroke!
-  4. Content (`Subtract` corner brackets inset cleanly below `shelf_y`, 4-point vector sparkles, icon, title, and `BUY`/`GIFT` buttons).
+- Build the card (`<Item> Card Frame`) in 4 clearly named layers inside a `clip: false` wrapper:
+  1. `Card Interior Frame` (`clip: false`): first child `Notch Mask Vector` (`vector`, `isMask: true`) with the stepped-notch SVG path (`M 0 {shelf+r} Q 0 {shelf} {r} {shelf} L {shelf_end} {shelf} L {shelf_end+chamfer} {top_y} L {w-r} {top_y} ... Z`), followed by `Card Background Frame` (radial gradient), `Icon Halo FX` (`ellipse` radial gradient fading to `0%` opacity), and opposite-corner `Halftone Corner FX` (`kek_square_halftone_3`) tucked past the card edges (`blend: "overlay"`, `opacity: 0.14`).
+  2. `Card Border Vector` (`vector`, `fill: "none"`, `stroke` matching card neon hue, `strokeWeight: 2.5`, optional bottom gap around `Bottom Star Vector` using `M {cx+gap/2} {h} ... L {cx-gap/2} {h}`).
+  3. `Tech Slashes Vector` (`vector`): 4 crisp slanted parallelograms (`M {x+slant} 0 L {x+slant+w} 0 L {x+w} {bot} L {x} {bot} Z`) sitting cleanly inside the stepped-down open top-left shelf without any enclosing box stroke!
+  4. Content (`Corner Brackets Vector`, `Sparkles FX`, `<Item> Icon`, `Title Label`, and `Buy Button` / `Gift Button`).
