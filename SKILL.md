@@ -76,10 +76,12 @@ Every node created on the FigCraft canvas MUST have a **human-readable, role-exp
 | **Icons & Artwork** | `<Subject> Icon` / `<Subject> Image` | `Shop Icon`, `Robux Icon`, `Cart Icon`, `Crown Icon`, `Player Avatar Image` | `image 1`, `Cart`, `Asset`, `Icon` |
 | **Text & Shadows** | `<Purpose> Label` (`+ Label Shadow`) | `Title Label`, `Price Label`, `Price Label Shadow`, `Buy Button Label` | `Text`, `Label`, `149` |
 | **Bars / Inputs / Toggles** | `<Topic> Bar Frame` / `Input Frame` / `Toggle Button` | `EXP Bar Track Frame`, `EXP Bar Fill Frame`, `Search Input Frame`, `OpenUse Toggle Button` | `Bar`, `Input`, `Check` |
-| **Decorative FX & Vectors** | `<Effect> FX` / `<Shape> Vector` | `Studs Texture FX`, `Diagonal Shine FX`, `Halftone Corner FX`, `Sparkles FX`, `Corner Brackets Vector`, `Tech Slashes Vector` | `shine_1`, `studs`, `Subtract`, `Vector 9` |
+| **Decorative FX / Overlays** | `<Effect> FX` | `Center Glow FX`, `Diagonal Shine FX`, `Halftone Top-Right FX`, `Studs Texture FX`, `Rays Backdrop FX`, `Sparkles TL FX` | `kek_light_3`, `kek_square_halftone_3`, `shine_1`, `studs` |
+| **Masks / Borders / Vectors** | `<Purpose> Vector` / `<Shape> Mask Vector` | `Notch Mask Vector`, `Card Border Vector`, `Corner Brackets Vector`, `Tech Slashes Vector`, `Corner Arcs Vector` | `Subtract`, `Vector 9`, `ClipMask` |
 
 **Hierarchy Rules:**
 - **Frame stays a `Frame`, Button stays a `Button`, Icon stays an `Icon`:** Never name a clickable CTA `<Action> Frame` or `<Subject> Icon`, and never name a non-clickable decorative badge `<Something> Button`.
+- **Rename every imported PNG/FX immediately:** Never leave raw asset filenames (`kek_square_halftone_3.png`, `kek_light_3.png`, `rays_effect.png`, `1234.png`) on the canvas — rename every decorative layer to `<Effect> FX` (`Halftone Top-Right FX`, `Center Glow FX`, `Rays Backdrop FX`, `Sparkles TL FX`).
 - **Keep child layers scoped & unique:** Inside a card or button, name parts clearly (e.g., `Buy Button` → `Button Top Frame`, `Diagonal Shine FX`, `Button Label Shadow`, `Button Label`). For repeated grid items, differentiate each card (`Starter Pack Card Frame`, `VIP Pass Card Frame`, or `Item 1 Card Frame` .. `Item 8 Card Frame`).
 
 ---
