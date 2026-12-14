@@ -1,0 +1,10 @@
+# Ignore OS/editor junk & temporary scratch artifacts
+.DS_Store
+Thumbs.db
+__MACOSX/
+__pycache__/
+*.pyc
+.cache/
+*.rar
+*.zip
+*.log

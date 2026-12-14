@@ -1,0 +1,111 @@
+---
+name: figcraft-roblox-ui
+description: >-
+  Universal Roblox & Game UI design + live FigCraft streaming skill. Supports
+  any UI style via a 8-parameter Style DNA Engine, built-in presets (Clean UI,
+  Simulator Glossy, Radial-Glass Neon, Dark Neon, Anime RPG, Event Cartoon,
+  Pixel Bold), strict Game UI Anti-Slop Gate, 8,500+ bundled portable icons & FX,
+  custom icon cutout & seamless FX generation, automatic Windows/macOS/Linux font
+  installation, live step-by-step canvas streaming, and prototype linking.
+---
+
+# FigCraft Universal Game UI — All-in-One Live System (v2)
+
+Design, generate assets/fonts for, and **visibly stream-build ANY Game / Roblox UI style live onto the user's FigCraft canvas** with zero generic AI slop.
+
+---
+
+## 1. Universal Style DNA Engine (Build ANY Style)
+
+Whenever the user asks for a style — whether one of the 7 built-in presets OR a brand-new genre (*Medieval Wood/Parchment*, *Tactical Military FPS*, *Sci-Fi Hologram*, *Cozy Pastel Kawaii*, *Paper/Origami*, *Glassmorphic HUD*) — **first resolve these 8 Style DNA tokens** before creating nodes:
+
+1. **Silhouette & Geometry:** Corner radius vs bevel/chamfer/skew, 3D bottom lip (`5–8px`) vs crisp flat frame, or stepped-notch SVG/`bool.subtract` cutout.
+2. **Surface Material & Fill:** Matte dark, radial neon (`radialGradient`), liquid glass (`glass` frost + refraction), stud tile, brushed metal, or warm parchment/wood.
+3. **Border & Framing:** Outer `#000` comic stroke (`2–4px`), bright neon rim (`2–3.5px`), thin gold/cyan recessed inner tray border, or double ornamental trim.
+4. **Light & Texture Discipline:** Diagonal shimmer bands, corner-only halftones masked cleanly with `isMask`, or radial glow ellipses fading smoothly to `0%` edge alpha.
+5. **Typography Pairing:** Choose a genre-appropriate bold display font and **verify/auto-install it first** via `scripts/font_manager.py`.
+6. **Color Hierarchy (60 / 30 / 10):** `60%` deep container ground, `30%` card/panel surfaces, `10%` saturated CTA / rarity / active-state accents.
+7. **Icon & Asset Strategy:** Search bundled `./resources/` first (`scripts/find_assets.py`), craft native SVG `vector` icons for crisp modern/tech UIs, or create custom PNG icons/FX (`image-generator` + `scripts/asset_maker.py`).
+8. **Prototype & Interaction Motion:** Multi-tab/multi-screen links using `proto.interaction.add` (`smartAnimate`, `dissolve`, `slideIn`).
+
+Read [references/styles-gallery.md](./references/styles-gallery.md) for the **7 pre-calibrated presets** (`clean-ui`, `simulator-glossy`, `radial-glass-neon`, `dark-neon`, `anime-rpg`, `event-cartoon`, `pixel-bold`) and [references/recipes.md](./references/recipes.md) for copy-ready JSON/SVG recipes. When given new user reference images, inspect their visual DNA and append new presets/recipes there so the skill keeps growing.
+
+---
+
+## 2. Game UI Anti-Slop Delivery Gate (Hard Bans)
+
+Unlike web/SaaS `antislop-ui` rules that forbid dark mode, neon glows, and gradients, **Game UI uses high-energy color, lighting, and tactile framing purposefully** — while enforcing strict anti-slop discipline:
+
+1. **NO Generic AI / SaaS Status Pills:** NEVER draw flat tinted rounded boxes with a `1px` bright stroke and circle dot (`[● Connected: ...]`). Every badge, status tag, and indicator must match genuine game UI craft.
+2. **NO `\\ ✦` / `// ✦` Text-Prefix Gimmicks:** NEVER put rotated double-slash bars + stars in front of section titles (`FEATURED PASSES`, etc.) or metadata labels. Use clean bold outlined typography (with at most 1 matching icon if appropriate).
+3. **NO Unicode Emoji Icons:** NEVER use `★`, `⚡`, `🔥`, `●`, `↳` inside FigCraft text layers. Use crisp SVG `vector` shapes or local PNG icons.
+4. **NO Visibly Cut-Off FX Edges (`Terpotong` Ban):** NEVER place bounded square textures (`rays_effect`, `kek_circle_halftone_*`, `kek_flame_*`) floating mid-card where horizontal/vertical edges slice visibly behind icons. Tuck halftones cleanly past clipped corners (via `isMask` or `clip: true`), or use radial gradient ellipses / `asset_maker.py make-fx` with `0%` edge fade.
+5. **True Stepped-Notch `////` Tech Tabs (No Closed Box Over Flat Border):** NEVER put a closed bordered rectangle containing slashes on top of an unbroken horizontal card border. Step the top-left neon border *down* with a `~45°` diagonal chamfer to form an open shelf, float **4 open slanted parallelograms** inside it, and break the bottom border cleanly around any bottom-center 4-point star.
+6. **Context-Accurate Icons Only:** NEVER put unrelated icons (e.g., shopping trolley or lightning bolt) on UI Bridge, Animation, or utility controls. Match every icon strictly to its action.
+7. **No Repetitive Texture Reuse:** Never spam the same 1–2 textures across every card; diversify FX and icons by item theme.
+8. **Heavy Game Typography + Crisp Contrast:** Use heavy/bold display weights (`Poppins Black/ExtraBold`, `Melon Squishy`, `Montserrat`, `Fredoka`, `Cinzel`, `Orbitron`, `Press Start 2P`, etc.) paired with crisp `#000000` outline + hard shadow — never thin weights on dark/colorful panels.
+
+---
+
+## 3. Portable Assets, Custom Icons & Seamless FX
+
+All bundled assets live inside `./resources/` (`mntahan_icon/`, `icon_ui/`, `generated/`). See [references/assets-index.md](./references/assets-index.md).
+
+- **Search Bundled & Local Assets (`8,500+` PNG/SVG/WebP):**
+  ```bash
+  python scripts/find_assets.py --query "crown" --limit 15
+  python scripts/find_assets.py --query "halftone" --kind fx
+  ```
+  Resolves automatically across `<skill>/resources/`, workspace `./assets/`, `FIGCRAFT_ASSET_DIRS`, and user `~/Pictures/` folders.
+- **Create Custom Transparent Icons (`image-generator` + `asset_maker.py`):**
+  1. Generate a single isolated object centered on a flat solid contrasting backdrop (no floor shadow, no grid) via `image-generator`.
+  2. Convert to a trimmed transparent RGBA PNG:
+     ```bash
+     python scripts/asset_maker.py cutout --input raw_icon.png --output resources/generated/custom_icon.png
+     ```
+- **Generate Seamless Edge-Faded FX (`asset_maker.py make-fx`):**
+  ```bash
+  python scripts/asset_maker.py make-fx --kind radial-glow --color "#38BDF8" --size 256 --output resources/generated/glow_cyan.png
+  python scripts/asset_maker.py make-fx --kind halftone-dots --color "#FFFFFF" --size 256 --output resources/generated/ht_soft.png
+  ```
+- **Native SVG `vector` Icons:** For `clean-ui`, `dark-neon`, or futuristic HUD icons, create clean multi-path `vector` nodes + `bool.subtract` directly in FigCraft.
+
+---
+
+## 4. Automatic Font Checking & Installation
+
+Never guess whether a font is installed. Always check first and install missing Google Fonts automatically (zero Admin UAC needed on Windows):
+
+```bash
+# Check recommendations for a style
+python scripts/font_manager.py recommend --style sci-fi-hud
+
+# Check a specific font
+python scripts/font_manager.py check --font "Press Start 2P"
+
+# Auto-download & install per-user (Windows %LOCALAPPDATA%\Microsoft\Windows\Fonts, macOS ~/Library/Fonts, Linux ~/.local/share/fonts)
+python scripts/font_manager.py install --font "Orbitron"
+```
+*(If FigCraft desktop was already open when a brand-new font was installed, ask the user to restart FigCraft once so its font list refreshes.)*
+
+---
+
+## 5. Live Step-by-Step FigCraft Streaming Workflow
+
+1. **Pre-Check Canvas (Token-Saving):** Call `inspect_document` with `{depth: 2, fields: ["name", "absoluteBounds"]}` to find free canvas coordinates or target parent frames.
+2. **Write Command Sequence + Stream Live:**
+   Build a JSON list of commands (`node.create`, `node.set`, `bool.subtract`, `image.place`, `proto.interaction.add`, `edit.delete` with `"as"` and `"$ref"`) and run:
+   ```bash
+   python scripts/stream_build.py --commands path/to/build_ui.json --port 9123 --delay-ms 45
+   ```
+   Wait for every layer, `Subtract` bracket, sparkle, icon, and text to animate sequentially onto the user's live FigCraft canvas.
+3. **Interactive Prototype Links:** Connect tabs and modal triggers using `proto.interaction.add` (`trigger: {type: "onClick"}`, `action: {type: "navigate", dest: ...}`, `transition: {type: "smartAnimate"}`, `durationMs: 250`).
+4. **Visual Audit & Save:** Capture `screenshot` (`scale: 2, maxSize: 1800`), inspect via `read_file` against the Section 2 Anti-Slop Delivery Gate, polish any alignment/clipping flaw, and call `save_file`.
+
+---
+
+## 6. Connection Setup (FigCraft MCP)
+
+- Launch FigCraft Desktop with `--control 9123` (e.g. Windows target: `"C:\Program Files\ArtCraft\FigCraft\figcraft.exe" --control 9123`).
+- Configure MCP client (`mcp_config.json`) to run `figcraft-cli mcp --attach 9123` (or set `FIGCRAFT_CLI` env var if installed in a custom path).
+- Never spawn a hidden FigCraft desktop instance in the background if the user wants to watch the build live.
